@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "GeoAttend",
+    "slug": "geoattend",
+    "version": "1.0.0",
+    "sdkVersion": "54.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#003f98",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.geoattend.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#003f98"
+      },
+      "package": "com.geoattend.app",
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#003f98"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow GeoAttend to use your location to verify classroom attendance.",
+          "locationWhenInUsePermission": "Allow GeoAttend to use your location while using the app."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow GeoAttend to access your camera to capture a selfie for attendance verification.",
+          "microphonePermission": "Allow GeoAttend to access your microphone for camera features."
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow GeoAttend to use Face ID for attendance verification."
+        }
+      ]
+    ]
+  }
+}

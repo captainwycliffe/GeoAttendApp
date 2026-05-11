@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(eas --version 2>&1)",
+      "PowerShell(npx eas --version 2>&1)",
+      "PowerShell(eas whoami 2>&1)"
+    ]
+  }
+}

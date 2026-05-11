@@ -7,20 +7,31 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+    "icon": "./assets/icon.png",
     "splash": {
+      "image": "./assets/splash.png",
       "backgroundColor": "#003f98",
       "resizeMode": "contain"
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.geoattend.app"
+      "bundleIdentifier": "com.geoattend.app",
+      "icon": "./assets/icon.png"
     },
     "android": {
       "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#003f98"
       },
       "package": "com.geoattend.app",
-      "edgeToEdgeEnabled": true
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ]
     },
     "web": {
       "bundler": "metro"
@@ -30,7 +41,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#003f98"
+          "image": "./assets/splash.png",
+          "backgroundColor": "#003f98",
+          "resizeMode": "contain"
         }
       ],
       [
@@ -53,6 +66,11 @@
           "faceIDPermission": "Allow GeoAttend to use Face ID for attendance verification."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9c82a6ef-8e61-4daf-9af8-8a679cc490a4"
+      }
+    }
   }
 }

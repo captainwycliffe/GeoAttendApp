@@ -16,12 +16,16 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAppContext } from '../context/AppContext';
 import { colors, spacing, radius, shadow } from '../theme';
 
+const VALID_EMAIL = 'captainwycliffe@gmail.com';
+const VALID_PASSWORD = '1q4r4r5t4r';
+
 export default function LoginScreen() {
   const { login } = useAppContext();
-  const [studentId, setStudentId] = useState('STU-99001');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [idError, setIdError] = useState(true);
+  const [emailError, setEmailError] = useState(false);
+  const [passwordError, setPasswordError] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const btnScale = useRef(new Animated.Value(1)).current;
@@ -32,6 +36,14 @@ export default function LoginScreen() {
     Animated.spring(btnScale, { toValue: 1, useNativeDriver: true }).start();
 
   const handleLogin = (role: 'student' | 'lecturer') => {
+    const emailMatch = email.trim().toLowerCase() === VALID_EMAIL;
+    const passwordMatch = password === VALID_PASSWORD;
+    setEmailError(!emailMatch);
+    setPasswordError(!passwordMatch);
+    if (!emailMatch || !passwordMatch) {
+      Alert.alert('Login Failed', 'Invalid email or password.');
+      return;
+    }
     setLoading(true);
     setTimeout(() => {
       setLoading(false);
@@ -71,20 +83,21 @@ export default function LoginScreen() {
 
           {/* Form Card */}
           <View style={styles.card}>
-            {/* Student ID Field */}
+            {/* Email Field */}
             <View style={styles.fieldGroup}>
-              <Text style={styles.fieldLabel}>Student ID</Text>
+              <Text style={styles.fieldLabel}>Email</Text>
               <View style={styles.inputRow}>
                 <TextInput
-                  style={[styles.input, idError && styles.inputError]}
-                  placeholder="e.g. STU-882910"
+                  style={[styles.input, emailError && styles.inputError]}
+                  placeholder="you@example.com"
                   placeholderTextColor={colors.outline}
-                  value={studentId}
-                  onChangeText={(t) => { setStudentId(t); setIdError(false); }}
-                  autoCapitalize="characters"
+                  value={email}
+                  onChangeText={(t) => { setEmail(t); setEmailError(false); }}
+                  autoCapitalize="none"
                   autoCorrect={false}
+                  keyboardType="email-address"
                 />
-                {idError && (
+                {emailError && (
                   <MaterialIcons
                     name="error"
                     size={20}
@@ -93,7 +106,7 @@ export default function LoginScreen() {
                   />
                 )}
               </View>
-              {idError && <Text style={styles.errorMsg}>Invalid Student ID</Text>}
+              {emailError && <Text style={styles.errorMsg}>Invalid email</Text>}
             </View>
 
             {/* Password Field */}
@@ -101,11 +114,11 @@ export default function LoginScreen() {
               <Text style={styles.fieldLabel}>Password</Text>
               <View style={styles.inputRow}>
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, passwordError && styles.inputError]}
                   placeholder="••••••••"
                   placeholderTextColor={colors.outline}
                   value={password}
-                  onChangeText={setPassword}
+                  onChangeText={(t) => { setPassword(t); setPasswordError(false); }}
                   secureTextEntry={!showPassword}
                 />
                 <TouchableOpacity
@@ -119,6 +132,7 @@ export default function LoginScreen() {
                   />
                 </TouchableOpacity>
               </View>
+              {passwordError && <Text style={styles.errorMsg}>Invalid password</Text>}
             </View>
 
             {/* Forgot Password */}

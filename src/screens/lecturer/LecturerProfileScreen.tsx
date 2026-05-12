@@ -15,7 +15,7 @@ export default function LecturerProfileScreen() {
         <View style={styles.avatar}>
           <MaterialIcons name="supervisor-account" size={20} color={colors.primary} />
         </View>
-        <Text style={styles.headerTitle}>GeoAttend</Text>
+        <Text style={styles.headerTitle}>CheckIn</Text>
         <TouchableOpacity style={styles.iconBtn}>
           <MaterialIcons name="notifications" size={24} color={colors.primary} />
         </TouchableOpacity>

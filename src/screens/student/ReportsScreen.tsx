@@ -46,7 +46,7 @@ const STATUS_CONFIG: Record<
 export default function ReportsScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <TopAppBar title="GeoAttend" />
+      <TopAppBar title="CheckIn" />
       <ScrollView
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}

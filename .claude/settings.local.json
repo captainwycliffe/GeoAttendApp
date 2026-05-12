@@ -3,7 +3,13 @@
     "allow": [
       "PowerShell(eas --version 2>&1)",
       "PowerShell(npx eas --version 2>&1)",
-      "PowerShell(eas whoami 2>&1)"
+      "PowerShell(eas whoami 2>&1)",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"C:\\\\Users\\\\Milly\\\\OneDrive\\\\Desktop\\\\Students Info\\\\GeoAttendApp\\\\backend\\\\src\\\\routes\")",
+      "PowerShell(Invoke-RestMethod -Uri http://localhost:3000/ 2>&1)",
+      "PowerShell(Invoke-RestMethod -Uri http://localhost:3000/)",
+      "PowerShell(Invoke-RestMethod -Uri http://localhost:3001/)",
+      "PowerShell($pid = \\(Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue\\).OwningProcess | Select-Object -First 1; if \\($pid\\) { Stop-Process -Id $pid -Force; Write-Output \"Killed PID $pid\" } else { Write-Output \"Nothing on port 3001\" })",
+      "PowerShell($proc = \\(Get-NetTCPConnection -LocalPort 3001 -ErrorAction SilentlyContinue\\).OwningProcess | Select-Object -First 1; if \\($proc\\) { Stop-Process -Id $proc -Force; Write-Output \"Killed PID $proc\" } else { Write-Output \"Nothing on port 3001\" })"
     ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "GeoAttend",
+    "name": "CheckIn",
     "slug": "geoattend",
     "version": "1.0.0",
     "sdkVersion": "54.0.0",
@@ -49,21 +49,21 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Allow GeoAttend to use your location to verify classroom attendance.",
-          "locationWhenInUsePermission": "Allow GeoAttend to use your location while using the app."
+          "locationAlwaysAndWhenInUsePermission": "Allow CheckIn to use your location to verify classroom attendance.",
+          "locationWhenInUsePermission": "Allow CheckIn to use your location while using the app."
         }
       ],
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow GeoAttend to access your camera to capture a selfie for attendance verification.",
-          "microphonePermission": "Allow GeoAttend to access your microphone for camera features."
+          "cameraPermission": "Allow CheckIn to access your camera to capture a selfie for attendance verification.",
+          "microphonePermission": "Allow CheckIn to access your microphone for camera features."
         }
       ],
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow GeoAttend to use Face ID for attendance verification."
+          "faceIDPermission": "Allow CheckIn to use Face ID for attendance verification."
         }
       ]
     ],

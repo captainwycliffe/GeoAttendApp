@@ -6,7 +6,7 @@ import { colors } from '../theme';
 interface Props {
   isInside: boolean;
   height?: number;
-  userLocation?: { latitude: number; longitude: number } | null; // ✅ ADD THIS
+  userLocation?: { latitude: number; longitude: number } | null;
 }
 
 // ─── JKUAT New Science Complex Coordinates ─────────────────────────────
@@ -24,7 +24,7 @@ const FENCE_RADIUS = 65;
 const INSIDE_DOT = { x: 158, y: 115 };
 const OUTSIDE_DOT = { x: 228, y: 75 };
 
-// ✅ UPDATE THIS: Destructure userLocation from props
+
 export default function GeofenceMapView({ isInside, height = 192, userLocation }: Props) {
   const pulseAnim = useRef(new Animated.Value(0)).current;
   const [containerWidth, setContainerWidth] = useState(SVG_W);
@@ -59,7 +59,6 @@ export default function GeofenceMapView({ isInside, height = 192, userLocation }
 
   return (
     <View style={[styles.container, { height }]} onLayout={onLayout}>
-      {/* ✅ UPDATE THIS: Show real user coordinates when available */}
       <View style={styles.locationLabel} pointerEvents="none">
         <Text style={styles.locationText}>JKUAT New Science Complex</Text>
         <Text style={styles.coordText}>

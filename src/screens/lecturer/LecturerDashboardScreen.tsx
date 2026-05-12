@@ -66,7 +66,7 @@ export default function LecturerDashboardScreen() {
           <View style={styles.avatar}>
             <MaterialIcons name="supervisor-account" size={20} color={colors.primary} />
           </View>
-          <Text style={styles.headerTitle}>Lecturer Dashboard</Text>
+          <Text style={styles.headerTitle}>CheckIn</Text>
         </View>
         <View style={styles.headerRight}>
           <TouchableOpacity style={styles.iconBtn}>

@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function CircularProgress({ percentage, size = 96 }: Props) {
-  // Circle path circumference is 100 units (matching the HTML design)
+
   const dash = percentage;
   const gap = 100 - percentage;
 

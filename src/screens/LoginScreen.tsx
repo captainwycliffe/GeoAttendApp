@@ -51,6 +51,12 @@ export default function LoginScreen() {
     }, 600);
   };
 
+  const handleDemoLogin = (role: 'student' | 'lecturer') => {
+    setEmailError(false);
+    setPasswordError(false);
+    login(role);
+  };
+
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
       {/* Decorative background elements */}
@@ -75,7 +81,7 @@ export default function LoginScreen() {
             <View style={styles.logoBox}>
               <MaterialIcons name="location-on" size={40} color={colors.onPrimary} />
             </View>
-            <Text style={styles.appTitle}>GeoAttend</Text>
+            <Text style={styles.appTitle}>CheckIn</Text>
             <Text style={styles.appSubtitle}>
               Secure attendance verification for the modern academic campus.
             </Text>
@@ -187,7 +193,7 @@ export default function LoginScreen() {
               <View style={styles.demoRow}>
                 <TouchableOpacity
                   style={styles.demoBtn}
-                  onPress={() => handleLogin('student')}
+                  onPress={() => handleDemoLogin('student')}
                   activeOpacity={0.8}
                 >
                   <MaterialIcons name="person" size={16} color={colors.onPrimary} />
@@ -195,7 +201,7 @@ export default function LoginScreen() {
                 </TouchableOpacity>
                 <TouchableOpacity
                   style={[styles.demoBtn, styles.demoBtnSecondary]}
-                  onPress={() => handleLogin('lecturer')}
+                  onPress={() => handleDemoLogin('lecturer')}
                   activeOpacity={0.8}
                 >
                   <MaterialIcons name="supervisor-account" size={16} color={colors.primary} />

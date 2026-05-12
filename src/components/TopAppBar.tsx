@@ -14,7 +14,7 @@ interface Props {
 }
 
 export default function TopAppBar({
-  title = 'GeoAttend',
+  title = 'CheckIn',
   showNotification = true,
   onNotificationPress,
   onAvatarPress,

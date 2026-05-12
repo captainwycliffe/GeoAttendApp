@@ -19,7 +19,7 @@ const MENU_ITEMS = [
   { icon: 'fingerprint', label: 'Biometric Setup', color: colors.secondary },
   { icon: 'lock', label: 'Privacy & Security', color: colors.tertiary },
   { icon: 'help-outline', label: 'Help & Support', color: colors.outline },
-  { icon: 'info-outline', label: 'About GeoAttend', color: colors.outline },
+  { icon: 'info-outline', label: 'About CheckIn', color: colors.outline },
 ];
 
 export default function ProfileScreen() {
@@ -34,7 +34,7 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <TopAppBar title="GeoAttend" />
+      <TopAppBar title="CheckIn" />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         {/* Profile Card */}
         <View style={styles.profileCard}>
@@ -102,7 +102,7 @@ export default function ProfileScreen() {
 
         <View style={styles.versionRow}>
           <MaterialIcons name="verified-user" size={14} color={colors.outline} />
-          <Text style={styles.versionText}>GeoAttend v1.0.0 • Secured</Text>
+          <Text style={styles.versionText}>CheckIn v1.0.0 • Secured</Text>
         </View>
       </ScrollView>
     </SafeAreaView>
